@@ -6,6 +6,14 @@ import ErroDeTarefa from '../modelos/ErroDeTarefa.js';
 
 export const URL_DOS_EXEMPLOS = 'https://dummyjson.com/todos?limit=10';
 
+export function converterTodo(todo) {
+  return {
+    titulo: todo.todo,
+    prioridade: 'media',
+    prazo: null,
+  };
+}
+
 
 export async function buscarExemplos(buscar) {
   let resposta;
@@ -20,5 +28,11 @@ export async function buscarExemplos(buscar) {
     );
   }
   const dados = await resposta.json();
-  return dados.todos;
+
+  const pendentes = dados.todos.filter((todo) => todo.completed === false);
+
+  const convertidas = pendentes.map(converterTodo);
+
+  return convertidas;
+  
 }

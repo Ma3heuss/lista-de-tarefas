@@ -1,4 +1,4 @@
-import { buscarExemplos } from './exemplos.js';
+import { buscarExemplos, converterTodo } from './exemplos.js';
 import ErroDeTarefa from '../modelos/ErroDeTarefa.js';
 
 // Uma resposta de mentira: tem o ok, o status e o json() de uma resposta do fetch.
@@ -55,4 +55,51 @@ test('buscarExemplos avisa quando falta internet', async () => {
   }
   await expect(buscarExemplos(buscarSemInternet)).rejects.toThrow(ErroDeTarefa);
   await expect(buscarExemplos(buscarSemInternet)).rejects.toThrow('Sem conexão');
+});
+
+
+test('converterTodo transforma uma tarefa da API', () => {
+  const resultado = converterTodo({
+    id: 4,
+    todo: 'Watch a documentary',
+    completed: false,
+    userId: 84,
+  });
+
+  expect(resultado).toEqual({
+    titulo: 'Watch a documentary',
+    prioridade: 'media',
+    prazo: null,
+  });
+});
+
+test('buscarExemplos devolve somente as pendentes convertidas', async () => {
+  async function buscarQueDaCerto(url) {
+    return new RespostaFalsa(200, {
+      todos: [
+        {
+          id: 1,
+          todo: 'Wash the dishes',
+          completed: true,
+          userId: 10,
+        },
+        {
+          id: 2,
+          todo: 'Study JavaScript',
+          completed: false,
+          userId: 20,
+        },
+      ],
+    });
+  }
+
+  const exemplos = await buscarExemplos(buscarQueDaCerto);
+
+  expect(exemplos).toEqual([
+    {
+      titulo: 'Study JavaScript',
+      prioridade: 'media',
+      prazo: null,
+    },
+  ]);
 });

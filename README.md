@@ -1,49 +1,73 @@
-# Kit da lista de tarefas (Projeto 3)
+# Lista de Tarefas (Projeto 3)
 
-Este é o começo do seu repositório `lista-de-tarefas`. A tela já vem pronta: você escreve as
-regras e as classes em `src/`, com testes no Jest, e a tela usa o que você escreveu.
+Este é um projeto de lista de tarefas desenvolvido em JavaScript. A aplicação permite cadastrar, organizar, concluir e remover tarefas, acompanhar prazos e prioridades, salvar os dados no navegador e importar tarefas de exemplo da internet.
 
-## O que vem pronto
+## O que o projeto oferece
 
-| Arquivo | O que é |
+| Funcionalidade | O que faz |
 |---|---|
-| `package.json` | a ficha do projeto, com o script `test` e o Jest |
-| `package-lock.json` | a versão exata de cada pacote, para todos instalarem as mesmas |
-| `babel.config.json` | deixa o Jest entender `import` e `export` |
-| `serve.json` | avisa ao navegador que busque sempre a versão nova dos seus arquivos |
-| `web/` | a tela pronta: `index.html`, `estilo.css` e `tela.js`. Não precisa mexer |
-| `src/utils/datas.js` | as datas do kit: `diasAte`, `somarDias`, `paraPrazo` e `ehDataValida` |
-| `src/utils/datas.test.js` | os testes das datas do kit, que já passam |
-| os outros arquivos de `src/` | vazios, com um comentário dizendo a etapa e o que entra em cada um |
+| Cadastro de tarefas | Permite adicionar tarefas com título, prioridade e prazo |
+| Prioridades | Organiza as tarefas em alta, média e baixa |
+| Prazos | Identifica tarefas atrasadas, vencendo hoje ou nos próximos dias |
+| Conclusão | Permite marcar tarefas como concluídas |
+| Tarefas recorrentes | Permite criar tarefas que se repetem |
+| Filtros | Organiza a visualização das tarefas |
+| Salvamento | Guarda as tarefas no Local Storage do navegador |
+| Importação de exemplos | Busca tarefas da API DummyJSON e importa as pendentes |
 
 ## Primeiros passos
 
-1. Descompacte, renomeie a pasta para `lista-de-tarefas` e abra no VS Code (`code .`)
-2. No terminal, `npm install`
-3. `npm test`: os testes das datas do kit passam
-4. Crie o `.gitignore` com a linha `node_modules/`
-5. `git init`, o primeiro commit e o repositório **público** `lista-de-tarefas` no GitHub
-6. `npx serve .` e abra `http://localhost:3000/web/` no navegador
+1. Abra a pasta `lista-de-tarefas` no VS Code.
+2. No terminal, execute `npm install` para instalar as dependências.
+3. Execute `npm test` para rodar os testes do Jest.
+4. Execute `npx serve .` para iniciar o servidor.
+5. Abra `http://localhost:3000/web/` no navegador.
 
-Não abra o `index.html` com dois cliques: pelo endereço `file://`, o navegador não importa os
-arquivos de `src/`. Use sempre o `npx serve .`, rodado na pasta do `package.json`.
+Não abra o `index.html` com dois cliques. Use sempre o `npx serve .`, executado na pasta do projeto.
 
 ## A tela
 
-A tela cresce com o projeto. Até a etapa 1, ela mostra só o que falta. Com as funções de
-`src/regras/prazos.js`, aparecem as tarefas de demonstração. Com a classe `Tarefa`, o botão
-Concluir funciona. Com a `ListaDeTarefas`, funcionam o formulário, o Remover e a tarefa que se
-repete. Depois vêm as mensagens de erro, o salvamento e as tarefas de exemplo da internet.
+A aplicação apresenta uma lista de tarefas com informações sobre título, prioridade e prazo. É possível adicionar, concluir, remover e filtrar tarefas.
 
-No fim da página, a lista **O que a página usa** confere cada função e cada classe com os exemplos
-do enunciado e diz o que ainda falta. Salvou um arquivo? Recarregue a página.
+Os dados ficam salvos no Local Storage do navegador, permitindo que as tarefas continuem disponíveis ao recarregar a página.
+
+Também é possível importar tarefas de exemplo da internet por meio da API DummyJSON.
+
+### Computador
+
+![A lista no computador](docs/computador.png)
+
+### Celular
+
+![A lista no celular](docs/celular.png)
+
+## Organização dos arquivos
+
+| Arquivo | O que é |
+|---|---|
+| `src/utils/datas.js` | Funções para trabalhar com datas |
+| `src/utils/datas.test.js` | Testes das funções de datas |
+| `src/regras/prazos.js` | Regras de prioridade e situação dos prazos |
+| `src/regras/prazos.test.js` | Testes das regras de prazos |
+| `src/modelos/Tarefa.js` | Classe que representa uma tarefa |
+| `src/modelos/Tarefa.test.js` | Testes da classe Tarefa |
+| `src/modelos/TarefaRecorrente.js` | Classe para tarefas recorrentes |
+| `src/modelos/TarefaRecorrente.test.js` | Testes das tarefas recorrentes |
+| `src/modelos/ListaDeTarefas.js` | Classe que gerencia a lista de tarefas |
+| `src/modelos/ListaDeTarefas.test.js` | Testes da lista de tarefas |
+| `src/modelos/ErroDeTarefa.js` | Classe para representar erros de tarefas |
+| `src/modelos/ErroDeTarefa.test.js` | Testes dos erros de tarefas |
+| `src/servicos/armazenamento.js` | Funções para salvar e carregar tarefas |
+| `src/servicos/armazenamento.test.js` | Testes do armazenamento |
+| `src/servicos/exemplos.js` | Funções para buscar e converter tarefas da API |
+| `src/servicos/exemplos.test.js` | Testes da importação de exemplos |
 
 ## Comandos
 
 ```bash
-npm test        # os testes do Jest
-npx serve .     # a tela no navegador, em http://localhost:3000/web/
+npm install     # instala as dependências
+npm test        # executa os testes do Jest
+npx serve .     # inicia o servidor da aplicação
 ```
 
-O enunciado completo, com as etapas e a rubrica, está na página do curso, em **Projetos**. Na
-etapa 6, troque este arquivo pelo README do seu projeto.
+A aplicação utiliza JavaScript, HTML, CSS, Jest, Local Storage e a API DummyJSON.
