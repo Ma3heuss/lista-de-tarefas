@@ -4,6 +4,7 @@
 import { CHAVE, esperar, salvarTarefas, carregarTarefas } from './armazenamento.js';
 import ListaDeTarefas from '../modelos/ListaDeTarefas.js';
 import Tarefa from '../modelos/Tarefa.js';
+import TarefaRecorrente from '../modelos/TarefaRecorrente.js';
 
 
 class ArmazenamentoFalso {
@@ -54,4 +55,43 @@ test('carregarTarefas devolve o que foi salvo', async () => {
   expect(carregada.tarefas.length).toBe(2);
   expect(carregada.buscar(1).prioridade).toBe('alta');
   expect(carregada.buscar(2).concluida).toBe(true);
+});
+
+
+
+test('carregarTarefas devolve lista vazia quando nada foi salvo', async () => {
+  const armazenamento = new ArmazenamentoFalso();
+
+  const carregada = await carregarTarefas(armazenamento);
+
+  expect(carregada.tarefas.length).toBe(0);
+});
+
+test('carregarTarefas devolve lista vazia quando o texto está quebrado', async () => {
+  const armazenamento = new ArmazenamentoFalso();
+
+  armazenamento.setItem(CHAVE, '{quebrado');
+
+  const carregada = await carregarTarefas(armazenamento);
+
+  expect(carregada.tarefas.length).toBe(0);
+});
+
+test('carregarTarefas mantém a frequência da tarefa recorrente', async () => {
+  const lista = new ListaDeTarefas();
+
+  lista.adicionar(new TarefaRecorrente({
+    titulo: 'Estudar JavaScript',
+    prioridade: 'alta',
+    prazo: '2026-12-28',
+    frequencia: 'semanal',
+  }));
+
+  const armazenamento = new ArmazenamentoFalso();
+
+  await salvarTarefas(lista, armazenamento);
+
+  const carregada = await carregarTarefas(armazenamento);
+
+  expect(carregada.buscar(1).frequencia).toBe('semanal');
 });

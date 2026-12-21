@@ -27,7 +27,13 @@ export async function carregarTarefas(armazenamento) {
 
   const texto = armazenamento.getItem(CHAVE) ?? '[]';
 
-  const dados = JSON.parse(texto);
+  let dados;
+
+  try {
+    dados = JSON.parse(texto);
+  } catch {
+    dados = [];
+  }
 
   const lista = new ListaDeTarefas();
 
