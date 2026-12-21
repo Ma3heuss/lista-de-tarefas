@@ -1,2 +1,37 @@
-// Etapa 5 (E21): CHAVE, esperar, salvarTarefas e carregarTarefas, cada um com export.
-// Os testes vão em armazenamento.test.js, nesta mesma pasta.
+
+import ListaDeTarefas from '../modelos/ListaDeTarefas.js';
+
+// Etapa 5 (E21). Salvar e carregar a lista.
+
+export const CHAVE = 'lista-de-tarefas';
+
+// Uma Promise que termina depois de ms milissegundos.
+export function esperar(ms) {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+// Salva as tarefas no armazenamento.
+export async function salvarTarefas(lista, armazenamento) {
+  await esperar(300);
+
+  const texto = JSON.stringify(lista.tarefas);
+
+  armazenamento.setItem(CHAVE, texto);
+}
+
+// Carrega as tarefas do armazenamento.
+export async function carregarTarefas(armazenamento) {
+  await esperar(300);
+
+  const texto = armazenamento.getItem(CHAVE) ?? '[]';
+
+  const dados = JSON.parse(texto);
+
+  const lista = new ListaDeTarefas();
+
+  lista.importar(dados);
+
+  return lista;
+}
