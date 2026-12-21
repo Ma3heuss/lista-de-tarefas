@@ -44,3 +44,28 @@ export function proximoPrazo(prazo, frequencia, hoje) {
   }
   return novo;
 }
+
+
+
+export function textoDoPrazo(prazo, hoje) {
+  if (prazo === null) {
+    return 'Sem prazo';
+  }
+
+  const dias = diasAte(prazo, hoje);
+
+  if (dias < 0) {
+    const quantidade = -dias;
+
+    return `Atrasada há ${quantidade} ${quantidade === 1 ? 'dia' : 'dias'}`;
+
+  } else if (dias === 0) {
+    return 'Vence hoje';
+
+  } else if (dias === 1) {
+    return 'Vence amanhã';
+
+  } else {
+    return `Vence em ${dias} dias`;
+  }
+}
