@@ -77,3 +77,40 @@ test('criarTarefa escolhe a forma pelos dados', () => {
   expect(regar.frequencia).toBe('semanal');
   expect(luz.frequencia).toBe(undefined);
 });
+
+
+
+test('resumo conta pendentes, atrasadas e concluidas', () => {
+  const lista = new ListaDeTarefas();
+
+  lista.adicionar(new Tarefa({
+    titulo: 'Estudar',
+    prazo: '2026-11-08'
+  }));
+
+  lista.adicionar(new Tarefa({
+    titulo: 'Fazer trabalho',
+    prazo: '2026-11-15'
+  }));
+
+  lista.adicionar(new Tarefa({
+    titulo: 'Ler livro',
+    concluida: true
+  }));
+
+  expect(lista.resumo(HOJE)).toEqual({
+    pendentes: 2,
+    atrasadas: 1,
+    concluidas: 1
+  });
+});
+
+test('resumo de uma lista vazia retorna zero', () => {
+  const lista = new ListaDeTarefas();
+
+  expect(lista.resumo(HOJE)).toEqual({
+    pendentes: 0,
+    atrasadas: 0,
+    concluidas: 0
+  });
+});

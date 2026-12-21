@@ -35,6 +35,23 @@ export default class ListaDeTarefas {
   remover(id) {
     this.tarefas = this.tarefas.filter((tarefa) => tarefa.id !== id);
   }
+  resumo(hoje) {
+  const pendentes = this.tarefas.filter(
+    (tarefa) => !tarefa.concluida
+  );
+
+  const atrasadas = pendentes.filter(
+    (tarefa) => tarefa.situacao(hoje) === 'atrasada'
+  );
+
+  const concluidas = this.tarefas.length - pendentes.length;
+
+  return {
+    pendentes: pendentes.length,
+    atrasadas: atrasadas.length,
+    concluidas: concluidas
+  };
+}
 
 }
 
