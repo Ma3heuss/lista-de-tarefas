@@ -106,3 +106,32 @@ test('a tarefa guarda o título sem os espaços das pontas', () => {
   const regar = new Tarefa({ titulo: '  Regar as plantas  ' });
   expect(regar.titulo).toBe('Regar as plantas');
 });
+
+
+test('não aceita título com menos de 3 letras', () => {
+  expect(() => new Tarefa({
+    titulo: 'ab'
+  })).toThrow('O título precisa de pelo menos 3 letras.');
+});
+
+test('não aceita prioridade inválida', () => {
+  expect(() => new Tarefa({
+    titulo: 'Estudar',
+    prioridade: 'urgente'
+  })).toThrow('Escolha a prioridade: alta, média ou baixa.');
+});
+
+test('não aceita prazo em formato inválido', () => {
+  expect(() => new Tarefa({
+    titulo: 'Estudar',
+    prazo: '10/11/2026'
+  })).toThrow('Use uma data no formato AAAA-MM-DD.');
+});
+
+test('aceita título com apenas 3 letras', () => {
+  const tarefa = new Tarefa({
+    titulo: 'Pão'
+  });
+
+  expect(tarefa.titulo).toBe('Pão');
+});

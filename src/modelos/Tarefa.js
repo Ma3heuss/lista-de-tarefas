@@ -4,6 +4,7 @@ import {
   textoDoPrazo
 } from '../regras/prazos.js';
 import ErroDeTarefa from './ErroDeTarefa.js';
+import { ehDataValida } from '../utils/datas.js';
 
 // Etapa 2 (E18). A forma de todas as tarefas da lista.
 export default class Tarefa {
@@ -19,7 +20,28 @@ export default class Tarefa {
     if (this.titulo === '') {
       throw new ErroDeTarefa('Escreva o título da tarefa.', 'titulo');
     }
+    if (this.titulo.length < 3) {
+      throw new ErroDeTarefa(
+        'O título precisa de pelo menos 3 letras.',
+        'titulo'
+      );
+    }
+    if (pesoDaPrioridade(this.prioridade) === 0) {
+      throw new ErroDeTarefa(
+        'Escolha a prioridade: alta, média ou baixa.',
+        'prioridade'
+      );
+    }
+
+    if (this.prazo !== null && !ehDataValida(this.prazo)) {
+      throw new ErroDeTarefa(
+        'Use uma data no formato AAAA-MM-DD.',
+        'prazo'
+      );
+    } 
   }
+  
+
   concluir() {
     this.concluida = true;
   }

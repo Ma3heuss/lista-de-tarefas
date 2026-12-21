@@ -54,3 +54,11 @@ test('a próxima diária vence amanhã', () => {
   });
   expect(remedio.concluir(HOJE).prazo).toBe('2026-11-11');
 });
+
+
+test('não aceita tarefa recorrente sem prazo', () => {
+  expect(() => new TarefaRecorrente({
+    titulo: 'Regar as plantas',
+    frequencia: 'semanal'
+  })).toThrow('Tarefa que se repete precisa de prazo.');
+});
