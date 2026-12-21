@@ -1,5 +1,5 @@
 import Tarefa from './Tarefa.js';
-
+import ErroDeTarefa from './ErroDeTarefa.js';
 
 const HOJE = new Date(2026, 10, 10);
 
@@ -95,4 +95,14 @@ test('a tarefa concluída aparece como Concluída', () => {
 test('concluir uma tarefa comum devolve null', () => {
   const luz = new Tarefa({ titulo: 'Pagar a conta de luz' });
   expect(luz.concluir()).toBe(null);
+});
+
+test('a tarefa recusa o título vazio', () => {
+  expect(() => new Tarefa({ titulo: '   ' })).toThrow('Escreva o título da tarefa.');
+  expect(() => new Tarefa({ titulo: '   ' })).toThrow(ErroDeTarefa);
+});
+
+test('a tarefa guarda o título sem os espaços das pontas', () => {
+  const regar = new Tarefa({ titulo: '  Regar as plantas  ' });
+  expect(regar.titulo).toBe('Regar as plantas');
 });
