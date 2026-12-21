@@ -90,3 +90,9 @@ test('a tarefa concluída aparece como Concluída', () => {
 
   expect(tarefa.prazoEmTexto(HOJE)).toBe('Concluída');
 });
+
+
+test('concluir uma tarefa comum devolve null', () => {
+  const luz = new Tarefa({ titulo: 'Pagar a conta de luz' });
+  expect(luz.concluir()).toBe(null);
+});

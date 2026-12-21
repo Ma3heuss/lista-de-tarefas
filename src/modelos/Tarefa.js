@@ -48,6 +48,12 @@ export default class Tarefa {
 
     return textoDoPrazo(this.prazo, hoje);
   }
+    // Etapa 3 (E19): devolve a tarefa que nasce depois desta. A comum não gera nenhuma.
+  concluir() {
+    this.concluida = true;
+    return null;
+  }
+
 
 
 }
