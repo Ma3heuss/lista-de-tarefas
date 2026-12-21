@@ -1,5 +1,10 @@
 import Tarefa from './Tarefa.js';
 
+
+const HOJE = new Date(2026, 10, 10);
+
+
+
 test('a tarefa guarda o que recebeu', () => {
   const luz = new Tarefa({
     titulo: 'Pagar a conta de luz',
@@ -34,4 +39,54 @@ test.each([
 ])('o rótulo da prioridade %s é %s', (prioridade, rotulo) => {
   const prova = new Tarefa({ titulo: 'Estudar para a prova', prioridade: prioridade });
   expect(prova.rotuloDaPrioridade).toBe(rotulo);
+});
+
+
+
+
+test('a prioridade alta tem peso 3', () => {
+  const tarefa = new Tarefa({
+    titulo: 'Estudar',
+    prioridade: 'alta'
+  });
+
+  expect(tarefa.peso).toBe(3);
+});
+
+test('a tarefa atrasada tem situação atrasada', () => {
+  const tarefa = new Tarefa({
+    titulo: 'Estudar',
+    prazo: '2026-11-09'
+  });
+
+  expect(tarefa.situacao(HOJE)).toBe('atrasada');
+});
+
+test('a tarefa concluída tem situação concluida', () => {
+  const tarefa = new Tarefa({
+    titulo: 'Estudar'
+  });
+
+  tarefa.concluir();
+
+  expect(tarefa.situacao(HOJE)).toBe('concluida');
+});
+
+test('o prazo de hoje aparece como Vence hoje', () => {
+  const tarefa = new Tarefa({
+    titulo: 'Estudar',
+    prazo: '2026-11-10'
+  });
+
+  expect(tarefa.prazoEmTexto(HOJE)).toBe('Vence hoje');
+});
+
+test('a tarefa concluída aparece como Concluída', () => {
+  const tarefa = new Tarefa({
+    titulo: 'Estudar'
+  });
+
+  tarefa.concluir();
+
+  expect(tarefa.prazoEmTexto(HOJE)).toBe('Concluída');
 });

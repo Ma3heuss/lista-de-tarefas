@@ -1,4 +1,8 @@
-
+import {
+  pesoDaPrioridade,
+  situacaoDoPrazo,
+  textoDoPrazo
+} from '../regras/prazos.js';
 
 // Etapa 2 (E18). A forma de todas as tarefas da lista.
 export default class Tarefa {
@@ -24,5 +28,26 @@ export default class Tarefa {
         return 'Sem prioridade';
     }
   }
+
+   get peso() {
+    return pesoDaPrioridade(this.prioridade);
+  }
+
+  situacao(hoje) {
+    if (this.concluida) {
+      return 'concluida';
+    }
+
+    return situacaoDoPrazo(this.prazo, hoje);
+  }
+
+  prazoEmTexto(hoje) {
+    if (this.concluida) {
+      return 'Concluída';
+    }
+
+    return textoDoPrazo(this.prazo, hoje);
+  }
+
 
 }
